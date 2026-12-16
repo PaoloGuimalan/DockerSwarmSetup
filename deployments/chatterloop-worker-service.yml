@@ -19,7 +19,7 @@ services:
       labels:
         - "traefik.enable=true"
         - "traefik.constraint-label=traefik-public"
-        - "traefik.http.routers.chatterloopworkerservice.rule=Host(`worker.chatterloop.app`) || (Host(`api.chatterloop.app`) && (Path(`/maps`) || PathPrefix(`/maps/`)))"
+        - "traefik.http.routers.chatterloopworkerservice.rule=Host(`worker.chatterloop.app`)"
         - "traefik.http.routers.chatterloopworkerservice.entrypoints=websecure"
         - "traefik.http.routers.chatterloopworkerservice.tls.certresolver=letsencrypt"
         - "traefik.http.services.chatterloopworkerservice.loadbalancer.server.port=8880"
